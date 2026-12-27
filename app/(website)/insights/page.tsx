@@ -11,6 +11,7 @@ import {
   type HomeArticleCard,
 } from '@/sanity/lib/homeArticleCards'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
+import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
 import {homeAppearanceQuery, insightsLandingQuery} from '@/sanity/lib/siteQueries'
 import type {Metadata} from 'next'
 import {draftMode} from 'next/headers'
@@ -173,11 +174,12 @@ function InsightsContent({
       </section>
       <div className="mx-auto max-w-[76rem] space-y-14 px-5 pb-14 md:px-10 md:pb-20">
         <ArticleTopicBrowser
-          cards={
-            cards.some(({href}) => href === employerStockAfterDeathCard.href)
-              ? cards
-              : [employerStockAfterDeathCard, ...cards]
-          }
+          cards={[
+            ...[planningInventoryCard, employerStockAfterDeathCard].filter(
+              (article) => !cards.some(({href}) => href === article.href),
+            ),
+            ...cards,
+          ]}
           content={content}
         />
         <aside className="flex flex-col gap-6 border-y border-[#d8e3df] bg-[#f1f8f5] px-6 py-8 md:flex-row md:items-center md:justify-between md:px-9">

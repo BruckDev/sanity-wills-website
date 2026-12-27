@@ -300,6 +300,8 @@ export const insightBySlugQuery = defineQuery(`
       asset->
     },
     body,
+    authorName,
+    updatedAt,
     relatedServices[]->{
       title,
       "slug": slug.current
@@ -521,6 +523,7 @@ export const insightsLandingQuery = defineQuery(`
 export const privacyPageQuery = defineQuery(`
   *[_type == "privacyPage"][0]{
     _id,
+    advertising,
     eyebrow,
     title,
     overview,

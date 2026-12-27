@@ -1,5 +1,5 @@
 export const homeIntroduction = {
-  title: 'Protect what matters\nwith guidance from our trusted attorneys',
+  title: 'Protect what matters\nwith clear estate-planning information',
   description:
     'Straightforward guidance, trusted tools, and estate-planning education for every stage of life.',
   ctaLabel: 'Explore your options',
@@ -47,12 +47,12 @@ export const homeIntroduction = {
     },
     {label: 'Probate', href: '/wills', imagePath: '/images/estate-planning/icons/probate.svg'},
   ],
-  trustTitle: 'Why millions trust Wills.com',
-  trustDecisionsValue: '1M+',
+  trustTitle: 'Understand your options. Prepare your next step.',
+  trustDecisionsValue: '',
   trustDecisionsLabel: 'Estate planning decisions made',
-  trustArticlesValue: '1,000+',
+  trustArticlesValue: '',
   trustArticlesLabel: 'Real scenario articles',
-  trustExpertsValue: '100+',
+  trustExpertsValue: '',
   trustExpertsLabel: 'Experts providing advice',
   trustPhotoAlt: 'Professional holding a clipboard',
   beginningEyebrow: 'Estate planning, made clear',

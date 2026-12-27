@@ -3,14 +3,14 @@ import {ButtonLink} from '@/components/site/ButtonLink'
 const planOptions = [
   {
     title: 'Will Plan',
-    description: 'Create a legally valid will, name guardians, and make your wishes clear.',
+    description: 'Prepare a will outline to organize your wishes before consulting an attorney.',
     features: [
-      'Name guardians for minor children',
-      'Show how your assets are shared',
-      'Bring peace of mind to your family',
+      'Record your preferred guardians for discussion',
+      'Outline how you would like assets shared',
+      'Prepare questions for a qualified attorney',
     ],
     href: '/create-a-will#page-hero',
-    cta: 'Create my will  →',
+    cta: 'Prepare your will outline  →',
     icon: 'document',
   },
   {

@@ -1,4 +1,5 @@
 import {employerStockAfterDeathInsight} from './employerStockAfterDeath'
+import {planningInventoryArticle} from './planningInventoryArticle'
 
 function block(text: string) {
   return {
@@ -354,6 +355,7 @@ export const fallbackIndustries = [
 ]
 
 export const fallbackInsights = [
+  planningInventoryArticle,
   employerStockAfterDeathInsight,
   {
     title: 'Designing modernization roadmaps that organizations can actually execute',

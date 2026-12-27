@@ -1,8 +1,8 @@
 import {AttorneyExpertiseMarquee} from '@/components/site/AttorneyExpertiseMarquee'
-import {attorneyProgramContent} from '@/sanity/lib/attorneyProgramContent'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import {WillsWordmark} from '@/components/site/WillsWordmark'
-import {type HomeIntroductionContent} from '@/sanity/lib/homeIntroduction'
+import {attorneyProgramContent} from '@/sanity/lib/attorneyProgramContent'
+import {homeIntroduction, type HomeIntroductionContent} from '@/sanity/lib/homeIntroduction'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -67,7 +67,10 @@ export function HomeIntroduction({content}: {content: HomeIntroductionContent}) 
             href={topic.href}
             className="group relative flex min-h-36 flex-col items-center justify-center rounded-xl border border-[#e0eae4] bg-[#f4f8f3] px-3 py-2 text-center text-[#082d4c] transition hover:border-[#7bb9ad] hover:bg-[#eaf3eb] focus-visible:outline-2 focus-visible:outline-[#008a80] lg:min-h-44 lg:py-3"
           >
-            <span aria-hidden="true" className="absolute right-3 top-2 text-lg text-[#6b8980] transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none">
+            <span
+              aria-hidden="true"
+              className="absolute right-3 top-2 text-lg text-[#6b8980] transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none"
+            >
               ↗
             </span>
             <Image
@@ -96,20 +99,10 @@ export function HomeIntroduction({content}: {content: HomeIntroductionContent}) 
         </div>
         <div className="min-w-0">
           <h2 className="font-serif text-4xl tracking-[-0.035em] text-[#082d4c] md:text-5xl">
-            {content.trustTitle}
+            {content.trustTitle === 'Why millions trust Wills.com'
+              ? homeIntroduction.trustTitle
+              : content.trustTitle}
           </h2>
-          <dl className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3 md:mt-10">
-            {[
-              [content.trustDecisionsValue, content.trustDecisionsLabel],
-              [content.trustArticlesValue, content.trustArticlesLabel],
-              [content.trustExpertsValue, content.trustExpertsLabel],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <dt className="font-serif text-4xl font-semibold tracking-tight text-[#087d67] md:text-5xl">{value}</dt>
-                <dd className="mt-2 text-base leading-6 text-[#547080]">{label}</dd>
-              </div>
-            ))}
-          </dl>
           <div className="mt-10 [&_.attorney-expertise-track]:[animation-duration:25s]">
             <AttorneyExpertiseMarquee content={attorneyProgramContent.sampleExpertise} />
           </div>

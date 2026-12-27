@@ -1,3 +1,4 @@
+import {advertisingPrivacy} from '@/sanity/lib/advertisingPrivacy'
 import {DocumentIcon} from '@sanity/icons'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
@@ -7,6 +8,32 @@ export default defineType({
   type: 'document',
   icon: DocumentIcon,
   fields: [
+    defineField({
+      name: 'advertising',
+      title: 'Advertising disclosures',
+      type: 'object',
+      initialValue: advertisingPrivacy,
+      fields: [
+        defineField({name: 'title', type: 'string'}),
+        defineField({name: 'updatedLabel', type: 'string'}),
+        defineField({name: 'updatedAt', type: 'date'}),
+        defineField({name: 'paragraphs', type: 'array', of: [{type: 'text'}]}),
+        defineField({
+          name: 'links',
+          type: 'array',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({name: 'label', type: 'string'}),
+                defineField({name: 'href', type: 'url'}),
+              ],
+            },
+          ],
+        }),
+        defineField({name: 'choicesLabel', type: 'string'}),
+      ],
+    }),
     defineField({name: 'eyebrow', title: 'Hero eyebrow', type: 'string', initialValue: 'Privacy'}),
     defineField({
       name: 'title',

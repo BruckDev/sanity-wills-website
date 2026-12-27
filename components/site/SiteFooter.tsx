@@ -1,4 +1,6 @@
+import {AdvertisingChoices} from '@/components/site/AdvertisingChoices'
 import willsLogo from '@/public/brand/wills-logo.png'
+import {advertisingPrivacy} from '@/sanity/lib/advertisingPrivacy'
 import {
   attorneyProgramContent,
   type AttorneyProgramContent,
@@ -42,6 +44,7 @@ export function SiteFooter({program = attorneyProgramContent}: {program?: Attorn
             <Link href="/privacy" className="hover:text-[#0b987e]">
               {program.privacyLabel}
             </Link>
+            <AdvertisingChoices label={advertisingPrivacy.choicesLabel} />
             <Link href="/terms" className="hover:text-[#0b987e]">
               {program.trustPages.termsTitle}
             </Link>

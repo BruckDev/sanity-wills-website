@@ -66,6 +66,28 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
       )}
 
       <article className="mx-auto max-w-4xl space-y-8 border border-[color:var(--border)] bg-white p-6 md:p-10">
+        {(insight.authorName || insight.publishedAt) && (
+          <p className="text-sm leading-6 text-[color:var(--muted)]">
+            {[
+              insight.authorName,
+              insight.publishedAt &&
+                new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(
+                  new Date(insight.publishedAt),
+                ),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
+        {insight.updatedAt && (
+          <p className="text-sm text-[color:var(--muted)]">
+            <time dateTime={insight.updatedAt}>
+              {new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(
+                new Date(insight.updatedAt),
+              )}
+            </time>
+          </p>
+        )}
         {cover?.asset?.url ? (
           <>
             <header>

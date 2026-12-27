@@ -3,6 +3,7 @@ import {employerStockAfterDeathCard} from '@/sanity/lib/employerStockAfterDeath'
 import {lifeEvents, planningTools} from '@/sanity/lib/estatePlanningContent'
 import {initialAttorneyListings} from '@/sanity/lib/initialAttorneyListings'
 import {sanityFetchMetadata} from '@/sanity/lib/live'
+import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
 import type {MetadataRoute} from 'next'
 import {defineQuery} from 'next-sanity'
 
@@ -43,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/create-a-will',
     '/insights',
     employerStockAfterDeathCard.href,
+    planningInventoryCard.href,
     '/about',
     '/contact',
     '/for-attorneys',

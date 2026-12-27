@@ -8,6 +8,14 @@ export default defineType({
   icon: DocumentIcon,
   fields: [
     defineField({
+      name: 'authorName',
+      title: 'Author or publishing organization',
+      type: 'string',
+      description:
+        'Use only a verified name or the organization publishing the article. Leave blank if unconfirmed.',
+    }),
+    defineField({name: 'updatedAt', title: 'Content last updated', type: 'date'}),
+    defineField({
       name: 'title',
       title: 'Title',
       type: 'string',

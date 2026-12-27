@@ -414,6 +414,8 @@ export type Insight = {
   _createdAt: string
   _updatedAt: string
   _rev: string
+  authorName?: string
+  updatedAt?: string
   title?: string
   slug?: Slug
   excerpt?: string
@@ -863,6 +865,18 @@ export type PrivacyPage = {
   _createdAt: string
   _updatedAt: string
   _rev: string
+  advertising?: {
+    title?: string
+    updatedLabel?: string
+    updatedAt?: string
+    paragraphs?: Array<string>
+    links?: Array<{
+      label?: string
+      href?: string
+      _key: string
+    }>
+    choicesLabel?: string
+  }
   eyebrow?: string
   title?: string
   overview?: Array<{
@@ -2992,7 +3006,7 @@ export type InsightsQueryResult = Array<{
 
 // Source: sanity/lib/siteQueries.ts
 // Variable: insightBySlugQuery
-// Query: *[_type == "insight" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    excerpt,    display{      backCta{label, href, style},      readTimeLabel,      relatedServicesTitle,      relatedIndustriesTitle,      closingTitle,      closingText,      closingCta{label, href, style}    },    articleType,    estimatedReadTime,    publishedAt,    coverImage{      ...,      asset->    },    body,    relatedServices[]->{      title,      "slug": slug.current    },    relatedIndustries[]->{      title,      "slug": slug.current    },    seo  }
+// Query: *[_type == "insight" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,    excerpt,    display{      backCta{label, href, style},      readTimeLabel,      relatedServicesTitle,      relatedIndustriesTitle,      closingTitle,      closingText,      closingCta{label, href, style}    },    articleType,    estimatedReadTime,    publishedAt,    coverImage{      ...,      asset->    },    body,    authorName,    updatedAt,    relatedServices[]->{      title,      "slug": slug.current    },    relatedIndustries[]->{      title,      "slug": slug.current    },    seo  }
 export type InsightBySlugQueryResult = {
   _id: string
   title: string | null
@@ -3076,6 +3090,8 @@ export type InsightBySlugQueryResult = {
         _key: string
       }
   > | null
+  authorName: string | null
+  updatedAt: string | null
   relatedServices: Array<{
     title: string | null
     slug: string | null
@@ -3663,9 +3679,21 @@ export type InsightsLandingQueryResult = {
 
 // Source: sanity/lib/siteQueries.ts
 // Variable: privacyPageQuery
-// Query: *[_type == "privacyPage"][0]{    _id,    eyebrow,    title,    overview,    body,    seo  }
+// Query: *[_type == "privacyPage"][0]{    _id,    advertising,    eyebrow,    title,    overview,    body,    seo  }
 export type PrivacyPageQueryResult = {
   _id: string
+  advertising: {
+    title?: string
+    updatedLabel?: string
+    updatedAt?: string
+    paragraphs?: Array<string>
+    links?: Array<{
+      label?: string
+      href?: string
+      _key: string
+    }>
+    choicesLabel?: string
+  } | null
   eyebrow: string | null
   title: string | null
   overview: Array<{
@@ -3769,7 +3797,7 @@ declare module '@sanity/client' {
     '\n  *[_type == "industry"] | order(title asc){\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    overview,\n    priorities,\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    cta{label, href, style},\n    seo\n  }\n': IndustriesQueryResult
     '\n  *[_type == "industry" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    display{\n      heroEyebrow,\n      backCta{label, href, style},\n      overviewLabel,\n      prioritiesTitle,\n      relatedServicesLabel,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    overview,\n    priorities,\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    cta{label, href, style},\n    seo\n  }\n': IndustryBySlugQueryResult
     '\n  *[_type == "insight"] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    seo\n  }\n': InsightsQueryResult
-    '\n  *[_type == "insight" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    display{\n      backCta{label, href, style},\n      readTimeLabel,\n      relatedServicesTitle,\n      relatedIndustriesTitle,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    body,\n    relatedServices[]->{\n      title,\n      "slug": slug.current\n    },\n    relatedIndustries[]->{\n      title,\n      "slug": slug.current\n    },\n    seo\n  }\n': InsightBySlugQueryResult
+    '\n  *[_type == "insight" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    display{\n      backCta{label, href, style},\n      readTimeLabel,\n      relatedServicesTitle,\n      relatedIndustriesTitle,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    body,\n    authorName,\n    updatedAt,\n    relatedServices[]->{\n      title,\n      "slug": slug.current\n    },\n    relatedIndustries[]->{\n      title,\n      "slug": slug.current\n    },\n    seo\n  }\n': InsightBySlugQueryResult
     '\n  *[_type == "caseStudy"] | order(title asc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    seo\n  }\n': CaseStudiesQueryResult
     '\n  *[_type == "caseStudy" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    display{\n      heroEyebrow,\n      backCta{label, href, style},\n      challengeLabel,\n      approachLabel,\n      outcomesTitle,\n      industryLabel,\n      relatedServicesLabel,\n      placeholderNote,\n      closingCta{label, href, style}\n    },\n    challenge,\n    approach,\n    outcomes,\n    metrics[]{value, label},\n    body,\n    industry->{\n      title,\n      "slug": slug.current\n    },\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    seo\n  }\n': CaseStudyBySlugQueryResult
     '\n  *[_type == "leader"] | order(name asc){\n    _id,\n    name,\n    role,\n    shortBio,\n    headshot,\n    fullBio\n  }\n': LeadersQueryResult
@@ -3779,7 +3807,7 @@ declare module '@sanity/client' {
     '\n  *[_type == "servicesLanding"][0]{\n    _id,\n    eyebrow,\n    title,\n    overview,\n    heroPrimaryCta{label, href, style},\n    heroSecondaryCta{label, href, style},\n    sectionEyebrow,\n    sectionTitle,\n    sectionDescription,\n    deliverablesLabel,\n    outcomesLabel,\n    detailCtaLabel,\n    seo\n  }\n': ServicesLandingQueryResult
     '\n  *[_type == "industriesLanding"][0]{\n    _id,\n    eyebrow,\n    title,\n    overview,\n    heroPrimaryCta{label, href, style},\n    heroSecondaryCta{label, href, style},\n    sectionEyebrow,\n    sectionTitle,\n    sectionDescription,\n    governmentCta{label, href, style},\n    seo\n  }\n': IndustriesLandingQueryResult
     '\n  *[_type == "insightsLanding"][0]{directory,\n    _id,\n    eyebrow,\n    title,\n    overview,\n    heroPrimaryCta{label, href, style},\n    heroSecondaryCta{label, href, style},\n    insightsEyebrow,\n    insightsTitle,\n    caseStudiesEyebrow,\n    caseStudiesTitle,\n    caseStudiesDescription,\n    caseStudiesCta{label, href, style},\n    seo\n  }\n': InsightsLandingQueryResult
-    '\n  *[_type == "privacyPage"][0]{\n    _id,\n    eyebrow,\n    title,\n    overview,\n    body,\n    seo\n  }\n': PrivacyPageQueryResult
+    '\n  *[_type == "privacyPage"][0]{\n    _id,\n    advertising,\n    eyebrow,\n    title,\n    overview,\n    body,\n    seo\n  }\n': PrivacyPageQueryResult
     '\n  *[_type == "accessibilityPage"][0]{\n    _id,\n    eyebrow,\n    title,\n    overview,\n    body,\n    seo\n  }\n': AccessibilityPageQueryResult
   }
 }

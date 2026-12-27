@@ -22,6 +22,8 @@ export const employerStockAfterDeathInsight = {
   title,
   excerpt,
   articleType: 'Article',
+  authorName: 'Wills.com',
+  publishedAt: '2026-11-08T21:07:29Z',
   estimatedReadTime: '5 min read',
   coverImage: {asset: {url: image}, alt},
   body,

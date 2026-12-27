@@ -240,7 +240,7 @@ function HomeContent({
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#547080]">
             Share your knowledge and help others make informed decisions. Contribute an article to
-            be featured on Wills.com, a resource for attorney-reviewed guidance.
+            be featured on Wills.com, a resource for estate-planning education.
           </p>
         </div>
         <ButtonLink
