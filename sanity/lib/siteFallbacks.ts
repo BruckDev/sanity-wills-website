@@ -1,5 +1,6 @@
 import {employerStockAfterDeathInsight} from './employerStockAfterDeath'
 import {planningInventoryArticle} from './planningInventoryArticle'
+import {retirementEstatePlanningArticle} from './retirementEstatePlanningArticle'
 
 function block(text: string) {
   return {
@@ -355,6 +356,7 @@ export const fallbackIndustries = [
 ]
 
 export const fallbackInsights = [
+  retirementEstatePlanningArticle,
   planningInventoryArticle,
   employerStockAfterDeathInsight,
   {

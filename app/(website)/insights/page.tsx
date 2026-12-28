@@ -12,6 +12,7 @@ import {
 } from '@/sanity/lib/homeArticleCards'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
 import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
+import {retirementEstatePlanningCard} from '@/sanity/lib/retirementEstatePlanningArticle'
 import {homeAppearanceQuery, insightsLandingQuery} from '@/sanity/lib/siteQueries'
 import type {Metadata} from 'next'
 import {draftMode} from 'next/headers'
@@ -175,9 +176,11 @@ function InsightsContent({
       <div className="mx-auto max-w-[76rem] space-y-14 px-5 pb-14 md:px-10 md:pb-20">
         <ArticleTopicBrowser
           cards={[
-            ...[planningInventoryCard, employerStockAfterDeathCard].filter(
-              (article) => !cards.some(({href}) => href === article.href),
-            ),
+            ...[
+              retirementEstatePlanningCard,
+              planningInventoryCard,
+              employerStockAfterDeathCard,
+            ].filter((article) => !cards.some(({href}) => href === article.href)),
             ...cards,
           ]}
           content={content}

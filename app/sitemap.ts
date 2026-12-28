@@ -4,6 +4,7 @@ import {lifeEvents, planningTools} from '@/sanity/lib/estatePlanningContent'
 import {initialAttorneyListings} from '@/sanity/lib/initialAttorneyListings'
 import {sanityFetchMetadata} from '@/sanity/lib/live'
 import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
+import {retirementEstatePlanningCard} from '@/sanity/lib/retirementEstatePlanningArticle'
 import type {MetadataRoute} from 'next'
 import {defineQuery} from 'next-sanity'
 
@@ -45,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/insights',
     employerStockAfterDeathCard.href,
     planningInventoryCard.href,
+    retirementEstatePlanningCard.href,
     '/about',
     '/contact',
     '/for-attorneys',
