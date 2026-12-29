@@ -1,6 +1,7 @@
 import {directoryLocations} from '@/sanity/lib/attorneyDirectoryContent'
 import {employerStockAfterDeathCard} from '@/sanity/lib/employerStockAfterDeath'
 import {lifeEvents, planningTools} from '@/sanity/lib/estatePlanningContent'
+import {inheritanceArticleCards} from '@/sanity/lib/inheritanceArticles'
 import {initialAttorneyListings} from '@/sanity/lib/initialAttorneyListings'
 import {sanityFetchMetadata} from '@/sanity/lib/live'
 import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
@@ -44,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/estate-planning',
     '/create-a-will',
     '/insights',
+    ...inheritanceArticleCards.map(({href}) => href),
     employerStockAfterDeathCard.href,
     planningInventoryCard.href,
     retirementEstatePlanningCard.href,

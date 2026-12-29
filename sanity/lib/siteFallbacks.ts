@@ -1,4 +1,5 @@
 import {employerStockAfterDeathInsight} from './employerStockAfterDeath'
+import {inheritanceArticles} from './inheritanceArticles'
 import {planningInventoryArticle} from './planningInventoryArticle'
 import {retirementEstatePlanningArticle} from './retirementEstatePlanningArticle'
 
@@ -356,6 +357,7 @@ export const fallbackIndustries = [
 ]
 
 export const fallbackInsights = [
+  ...inheritanceArticles,
   retirementEstatePlanningArticle,
   planningInventoryArticle,
   employerStockAfterDeathInsight,

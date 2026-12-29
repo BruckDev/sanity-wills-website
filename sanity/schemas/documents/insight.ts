@@ -58,6 +58,12 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'category',
+      title: 'Article topic',
+      type: 'string',
+      description: 'Groups this article in the Articles page topic filters.',
+    }),
+    defineField({
       name: 'articleType',
       title: 'Content type',
       type: 'string',

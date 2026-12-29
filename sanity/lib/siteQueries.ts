@@ -266,6 +266,7 @@ export const insightsQuery = defineQuery(`
     title,
     "slug": slug.current,
     excerpt,
+    category,
     articleType,
     estimatedReadTime,
     publishedAt,

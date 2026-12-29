@@ -10,10 +10,11 @@ import {
   resolveHomeArticleCards,
   type HomeArticleCard,
 } from '@/sanity/lib/homeArticleCards'
+import {inheritanceArticleCards} from '@/sanity/lib/inheritanceArticles'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
 import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
 import {retirementEstatePlanningCard} from '@/sanity/lib/retirementEstatePlanningArticle'
-import {homeAppearanceQuery, insightsLandingQuery} from '@/sanity/lib/siteQueries'
+import {homeAppearanceQuery, insightsLandingQuery, insightsQuery} from '@/sanity/lib/siteQueries'
 import type {Metadata} from 'next'
 import {draftMode} from 'next/headers'
 import Image from 'next/image'
@@ -44,9 +45,10 @@ async function DynamicInsights() {
 
 async function CachedInsights(options: DynamicFetchOptions) {
   'use cache'
-  const [{data}, {data: landing}] = await Promise.all([
+  const [{data}, {data: landing}, {data: articles}] = await Promise.all([
     sanityFetch({query: homeAppearanceQuery, ...options}),
     sanityFetch({query: insightsLandingQuery, ...options}),
+    sanityFetch({query: insightsQuery, ...options}),
   ])
   const content = {
     ...articleDirectoryContent,
@@ -54,15 +56,33 @@ async function CachedInsights(options: DynamicFetchOptions) {
       Object.entries(landing?.directory || {}).filter(([, value]) => value != null),
     ),
   }
-  return <InsightsContent cards={resolveHomeArticleCards(data?.articleCards)} content={content} />
+  const publishedCards: HomeArticleCard[] = (articles || [])
+    .filter((article) => article.slug && article.title)
+    .map((article) => ({
+      title: article.title!,
+      href: `/insights/${article.slug}`,
+      description: article.excerpt || '',
+      category: article.category || 'Estate planning',
+      image: article.coverImage?.asset?.url || '/images/estate-planning/will-document.png',
+      alt: article.coverImage?.alt || '',
+    }))
+  return (
+    <InsightsContent
+      cards={resolveHomeArticleCards(data?.articleCards)}
+      content={content}
+      articles={publishedCards}
+    />
+  )
 }
 
 function InsightsContent({
   cards,
   content,
+  articles = [],
 }: {
   cards: HomeArticleCard[]
   content: ArticleDirectoryContent
+  articles?: HomeArticleCard[]
 }) {
   const [lead, ...remaining] = cards
   return (
@@ -177,6 +197,10 @@ function InsightsContent({
         <ArticleTopicBrowser
           cards={[
             ...[
+              ...articles,
+              ...inheritanceArticleCards.filter(
+                (article) => !articles.some(({href}) => href === article.href),
+              ),
               retirementEstatePlanningCard,
               planningInventoryCard,
               employerStockAfterDeathCard,

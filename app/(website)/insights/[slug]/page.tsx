@@ -1,8 +1,7 @@
 import {CustomPortableText} from '@/components/CustomPortableText'
 import {ButtonLink} from '@/components/site/ButtonLink'
-import {PageHero} from '@/components/site/PageHero'
 import {getDynamicFetchOptions, sanityFetch, sanityFetchMetadata} from '@/sanity/lib/live'
-import {fallbackInsights, toBlocks} from '@/sanity/lib/siteFallbacks'
+import {fallbackInsights} from '@/sanity/lib/siteFallbacks'
 import {insightBySlugQuery} from '@/sanity/lib/siteQueries'
 import type {Metadata} from 'next'
 import Image from 'next/image'
@@ -50,21 +49,6 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
 
   return (
     <div className="space-y-16 md:space-y-20">
-      {!cover?.asset?.url && (
-        <PageHero
-          eyebrow={insight.articleType || 'Insight'}
-          title={insight.title || ''}
-          description={insight.excerpt ? toBlocks([insight.excerpt]) : []}
-          secondaryCta={backCta}
-          stats={[
-            {
-              value: insight.estimatedReadTime,
-              label: insight.display?.readTimeLabel || 'Estimated read time',
-            },
-          ]}
-        />
-      )}
-
       <article className="mx-auto max-w-4xl space-y-8 border border-[color:var(--border)] bg-white p-6 md:p-10">
         {(insight.authorName || insight.publishedAt) && (
           <p className="text-sm leading-6 text-[color:var(--muted)]">
@@ -88,18 +72,18 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
             </time>
           </p>
         )}
-        {cover?.asset?.url ? (
-          <>
-            <header>
-              <ButtonLink {...backCta} />
-              <p className="mt-6 text-sm font-semibold text-[color:var(--muted)]">
-                {[insight.articleType, insight.estimatedReadTime].filter(Boolean).join(' · ')}
-              </p>
-              <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-                {insight.title}
-              </h1>
-              <p className="mt-4 text-lg leading-7 text-[color:var(--muted)]">{insight.excerpt}</p>
-            </header>
+        <>
+          <header>
+            <ButtonLink {...backCta} />
+            <p className="mt-6 text-sm font-semibold text-[color:var(--muted)]">
+              {[insight.articleType, insight.estimatedReadTime].filter(Boolean).join(' · ')}
+            </p>
+            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+              {insight.title}
+            </h1>
+            <p className="mt-4 text-lg leading-7 text-[color:var(--muted)]">{insight.excerpt}</p>
+          </header>
+          {cover?.asset?.url && (
             <div className="relative aspect-video overflow-hidden rounded-xl">
               <Image
                 src={cover.asset.url}
@@ -109,8 +93,8 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
                 className="object-cover"
               />
             </div>
-          </>
-        ) : null}
+          )}
+        </>
         <div className="prose prose-slate max-w-none">
           <CustomPortableText
             id={insight._id || null}

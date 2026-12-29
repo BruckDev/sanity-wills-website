@@ -428,6 +428,7 @@ export type Insight = {
     closingText?: string
     closingCta?: Link
   }
+  category?: string
   articleType?: 'Article' | 'Report' | 'Perspective'
   publishedAt?: string
   estimatedReadTime?: string
@@ -2963,12 +2964,13 @@ export type IndustryBySlugQueryResult = {
 
 // Source: sanity/lib/siteQueries.ts
 // Variable: insightsQuery
-// Query: *[_type == "insight"] | order(publishedAt desc){    _id,    title,    "slug": slug.current,    excerpt,    articleType,    estimatedReadTime,    publishedAt,    coverImage{      ...,      asset->    },    seo  }
+// Query: *[_type == "insight"] | order(publishedAt desc){    _id,    title,    "slug": slug.current,    excerpt,    category,    articleType,    estimatedReadTime,    publishedAt,    coverImage{      ...,      asset->    },    seo  }
 export type InsightsQueryResult = Array<{
   _id: string
   title: string | null
   slug: string | null
   excerpt: string | null
+  category: string | null
   articleType: 'Article' | 'Perspective' | 'Report' | null
   estimatedReadTime: string | null
   publishedAt: string | null
@@ -3796,7 +3798,7 @@ declare module '@sanity/client' {
     '\n  *[_type == "service" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    display{\n      heroEyebrow,\n      backCta{label, href, style},\n      clientProblemLabel,\n      whatWeProvideLabel,\n      deliverablesTitle,\n      outcomesTitle,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    image{\n      ...,\n      asset->\n    },\n    clientProblem,\n    whatWeProvide,\n    deliverables,\n    outcomes,\n    featuredStats[]{value, label},\n    cta{label, href, style},\n    seo\n  }\n': ServiceBySlugQueryResult
     '\n  *[_type == "industry"] | order(title asc){\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    overview,\n    priorities,\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    cta{label, href, style},\n    seo\n  }\n': IndustriesQueryResult
     '\n  *[_type == "industry" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    display{\n      heroEyebrow,\n      backCta{label, href, style},\n      overviewLabel,\n      prioritiesTitle,\n      relatedServicesLabel,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    overview,\n    priorities,\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    cta{label, href, style},\n    seo\n  }\n': IndustryBySlugQueryResult
-    '\n  *[_type == "insight"] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    seo\n  }\n': InsightsQueryResult
+    '\n  *[_type == "insight"] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    category,\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    seo\n  }\n': InsightsQueryResult
     '\n  *[_type == "insight" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    display{\n      backCta{label, href, style},\n      readTimeLabel,\n      relatedServicesTitle,\n      relatedIndustriesTitle,\n      closingTitle,\n      closingText,\n      closingCta{label, href, style}\n    },\n    articleType,\n    estimatedReadTime,\n    publishedAt,\n    coverImage{\n      ...,\n      asset->\n    },\n    body,\n    authorName,\n    updatedAt,\n    relatedServices[]->{\n      title,\n      "slug": slug.current\n    },\n    relatedIndustries[]->{\n      title,\n      "slug": slug.current\n    },\n    seo\n  }\n': InsightBySlugQueryResult
     '\n  *[_type == "caseStudy"] | order(title asc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    seo\n  }\n': CaseStudiesQueryResult
     '\n  *[_type == "caseStudy" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    display{\n      heroEyebrow,\n      backCta{label, href, style},\n      challengeLabel,\n      approachLabel,\n      outcomesTitle,\n      industryLabel,\n      relatedServicesLabel,\n      placeholderNote,\n      closingCta{label, href, style}\n    },\n    challenge,\n    approach,\n    outcomes,\n    metrics[]{value, label},\n    body,\n    industry->{\n      title,\n      "slug": slug.current\n    },\n    services[]->{\n      title,\n      "slug": slug.current\n    },\n    seo\n  }\n': CaseStudyBySlugQueryResult
