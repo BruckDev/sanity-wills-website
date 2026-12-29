@@ -51,7 +51,7 @@ export const homeArticleCards = [
   },
 ]
 
-export type HomeArticleCard = (typeof homeArticleCards)[number]
+export type HomeArticleCard = (typeof homeArticleCards)[number] & {searchText?: string}
 
 export function resolveHomeArticleCards(
   cards?: Array<{

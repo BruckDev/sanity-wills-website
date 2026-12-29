@@ -14,6 +14,7 @@ import {inheritanceArticleCards} from '@/sanity/lib/inheritanceArticles'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
 import {planningInventoryCard} from '@/sanity/lib/planningInventoryArticle'
 import {retirementEstatePlanningCard} from '@/sanity/lib/retirementEstatePlanningArticle'
+import {fallbackInsights} from '@/sanity/lib/siteFallbacks'
 import {homeAppearanceQuery, insightsLandingQuery, insightsQuery} from '@/sanity/lib/siteQueries'
 import type {Metadata} from 'next'
 import {draftMode} from 'next/headers'
@@ -62,6 +63,7 @@ async function CachedInsights(options: DynamicFetchOptions) {
       title: article.title!,
       href: `/insights/${article.slug}`,
       description: article.excerpt || '',
+      searchText: article.searchText || '',
       category: article.category || 'Estate planning',
       image: article.coverImage?.asset?.url || '/images/estate-planning/will-document.png',
       alt: article.coverImage?.alt || '',
@@ -85,6 +87,26 @@ function InsightsContent({
   articles?: HomeArticleCard[]
 }) {
   const [lead, ...remaining] = cards
+  const directoryCards: HomeArticleCard[] = [
+    ...articles,
+    ...inheritanceArticleCards,
+    retirementEstatePlanningCard,
+    planningInventoryCard,
+    employerStockAfterDeathCard,
+    ...cards,
+  ].filter((article, index, all) => all.findIndex(({href}) => href === article.href) === index)
+  const searchableCards = directoryCards.map((article) => {
+    const fallback = fallbackInsights.find((item) => `/insights/${item.slug}` === article.href)
+    return {
+      ...article,
+      searchText:
+        article.searchText ||
+        fallback?.body
+          ?.flatMap((block) => block.children?.map((child) => child.text) || [])
+          .join(' ') ||
+        '',
+    }
+  })
   return (
     <div className="relative left-1/2 -mt-8 w-screen -translate-x-1/2 bg-white text-[#082d4c] md:-mt-12 lg:-mt-14">
       <section className="relative isolate pb-12 pt-8 md:pb-16">
@@ -194,21 +216,7 @@ function InsightsContent({
         </div>
       </section>
       <div className="mx-auto max-w-[76rem] space-y-14 px-5 pb-14 md:px-10 md:pb-20">
-        <ArticleTopicBrowser
-          cards={[
-            ...[
-              ...articles,
-              ...inheritanceArticleCards.filter(
-                (article) => !articles.some(({href}) => href === article.href),
-              ),
-              retirementEstatePlanningCard,
-              planningInventoryCard,
-              employerStockAfterDeathCard,
-            ].filter((article) => !cards.some(({href}) => href === article.href)),
-            ...cards,
-          ]}
-          content={content}
-        />
+        <ArticleTopicBrowser cards={searchableCards} content={content} />
         <aside className="flex flex-col gap-6 border-y border-[#d8e3df] bg-[#f1f8f5] px-6 py-8 md:flex-row md:items-center md:justify-between md:px-9">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight">{content.guidanceTitle}</h2>

@@ -267,6 +267,7 @@ export const insightsQuery = defineQuery(`
     "slug": slug.current,
     excerpt,
     category,
+    "searchText": pt::text(body),
     articleType,
     estimatedReadTime,
     publishedAt,

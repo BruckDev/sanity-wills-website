@@ -6,6 +6,7 @@ import {stegaClean} from 'next-sanity'
 import Image from 'next/image'
 import Link from 'next/link'
 import {useState} from 'react'
+import {ArticleSearch} from './ArticleSearch'
 
 export function ArticleTopicBrowser({
   cards,
@@ -19,9 +20,12 @@ export function ArticleTopicBrowser({
   const visible = topic ? cards.filter((card) => stegaClean(card.category) === topic) : cards
   return (
     <section id="articles" className="scroll-mt-28">
-      <h2 className="text-3xl font-bold tracking-tight text-[#082d4c] md:text-4xl">
-        {content.allTitle}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        <h2 className="text-3xl font-bold tracking-tight text-[#082d4c] md:text-4xl">
+          {content.allTitle}
+        </h2>
+        <ArticleSearch cards={cards} content={content} />
+      </div>
       <div
         className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#d8e3df] pb-6"
         role="group"
