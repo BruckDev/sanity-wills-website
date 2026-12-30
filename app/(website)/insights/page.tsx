@@ -1,3 +1,4 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ArticleTopicBrowser} from '@/components/site/ArticleTopicBrowser'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import {
@@ -216,6 +217,7 @@ function InsightsContent({
         </div>
       </section>
       <div className="mx-auto max-w-[76rem] space-y-14 px-5 pb-14 md:px-10 md:pb-20">
+        <AdSenseUnit slot="6813977168" label={content.advertisementLabel} />
         <ArticleTopicBrowser cards={searchableCards} content={content} />
         <aside className="flex flex-col gap-6 border-y border-[#d8e3df] bg-[#f1f8f5] px-6 py-8 md:flex-row md:items-center md:justify-between md:px-9">
           <div className="max-w-2xl">

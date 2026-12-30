@@ -930,6 +930,7 @@ export type InsightsLanding = {
     title?: string
     description?: string
     featuredLabel?: string
+    advertisementLabel?: string
     allTitle?: string
     searchTitle?: string
     searchDescription?: string
@@ -3634,6 +3635,7 @@ export type InsightsLandingQueryResult = {
     title?: string
     description?: string
     featuredLabel?: string
+    advertisementLabel?: string
     allTitle?: string
     searchTitle?: string
     searchDescription?: string

@@ -4,6 +4,7 @@ export const articleDirectoryContent = {
   description:
     'Clear explanations of wills, trusts, and life’s planning decisions. Explore the questions that matter for your family and your future.',
   featuredLabel: 'Featured guide',
+  advertisementLabel: 'Advertisement',
   allTitle: 'Explore all articles',
   searchTitle: 'What would you like to know?',
   searchDescription:
