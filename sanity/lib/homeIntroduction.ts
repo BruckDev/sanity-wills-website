@@ -55,6 +55,7 @@ export const homeIntroduction = {
   trustExpertsValue: '',
   trustExpertsLabel: 'Experts providing advice',
   trustPhotoAlt: 'Professional holding a clipboard',
+  advertisementLabel: 'Advertisement',
   beginningEyebrow: 'Estate planning, made clear',
   beginningTitle: 'A clear place to begin.',
   basicsTitle: 'Learn the basics',

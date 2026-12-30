@@ -11089,6 +11089,13 @@
               },
               "optional": true
             },
+            "advertisementLabel": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
             "beginningEyebrow": {
               "type": "objectAttribute",
               "value": {

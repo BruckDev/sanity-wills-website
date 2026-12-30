@@ -1,3 +1,4 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ArticleCardGrid} from '@/components/site/ArticleCardGrid'
 import {AttorneyZipSearch} from '@/components/site/AttorneyZipSearch'
 import {ButtonLink} from '@/components/site/ButtonLink'
@@ -249,6 +250,9 @@ function HomeContent({
           style="secondary"
           className="rounded-full"
         />
+      </section>
+      <section className="mx-auto mb-12 mt-10 w-full max-w-[72rem]">
+        <AdSenseUnit slot="6813977168" label={introduction.advertisementLabel} />
       </section>
     </div>
   )

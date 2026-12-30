@@ -1516,6 +1516,7 @@ export type Home = {
     trustExpertsValue?: string
     trustExpertsLabel?: string
     trustPhotoAlt?: string
+    advertisementLabel?: string
     beginningEyebrow?: string
     beginningTitle?: string
     basicsTitle?: string
@@ -2286,6 +2287,7 @@ export type HomeAppearanceQueryResult = {
     trustExpertsValue?: string
     trustExpertsLabel?: string
     trustPhotoAlt?: string
+    advertisementLabel?: string
     beginningEyebrow?: string
     beginningTitle?: string
     basicsTitle?: string
