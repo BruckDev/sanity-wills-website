@@ -1,17 +1,21 @@
 import type {HomeArticleCard} from '@/sanity/lib/homeArticleCards'
 import Image from 'next/image'
 import Link from 'next/link'
+import type {ReactNode} from 'react'
 
 export function ArticleCardGrid({
   cards,
   headingLevel = 3,
+  leadingContent,
 }: {
   cards: HomeArticleCard[]
   headingLevel?: 2 | 3
+  leadingContent?: ReactNode
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {leadingContent}
       {cards.map((article) => (
         <article
           key={article.title}

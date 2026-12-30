@@ -12,6 +12,7 @@ import {
 import {homeIntroduction, type HomeIntroductionContent} from '@/sanity/lib/homeIntroduction'
 import {getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions} from '@/sanity/lib/live'
 import {homeAppearanceQuery} from '@/sanity/lib/siteQueries'
+import {stegaClean} from 'next-sanity'
 import {draftMode} from 'next/headers'
 import Image from 'next/image'
 import {Suspense} from 'react'
@@ -167,6 +168,9 @@ function HomeContent({
   articleCards?: HomeArticleCard[] | null
   planHeading?: string | null
 }) {
+  const editorialCards = (articleCards?.length ? articleCards : homeArticleCards)
+    .filter(({href}) => stegaClean(href) !== '/life-events/new-homeowners')
+    .slice(0, 5)
   return (
     <div>
       <HomeIntroduction content={introduction} />
@@ -227,7 +231,17 @@ function HomeContent({
           />
         </div>
         <div className="mt-8">
-          <ArticleCardGrid cards={articleCards?.length ? articleCards : homeArticleCards} />
+          <ArticleCardGrid
+            cards={editorialCards}
+            leadingContent={
+              <AdSenseUnit
+                slot="4748775977"
+                format="in-feed"
+                layoutKey="-3y+cu+2t-lh+or"
+                label={introduction.advertisementLabel}
+              />
+            }
+          />
         </div>
       </section>
 

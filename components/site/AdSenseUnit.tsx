@@ -2,7 +2,12 @@
 
 import {useEffect, useRef} from 'react'
 
-export function AdSenseUnit({slot, label}: {slot: string; label: string}) {
+type AdSenseUnitProps = {slot: string; label: string} & (
+  | {format?: 'banner'; layoutKey?: never}
+  | {format: 'in-feed'; layoutKey: string}
+)
+
+export function AdSenseUnit({slot, label, format = 'banner', layoutKey}: AdSenseUnitProps) {
   const unit = useRef<HTMLModElement>(null)
   const requested = useRef(false)
 
@@ -14,8 +19,10 @@ export function AdSenseUnit({slot, label}: {slot: string; label: string}) {
       if (!element || requested.current || element.dataset.adsbygoogleStatus) return
       const width = element.getBoundingClientRect().width
       if (width <= 0) return
-      // Google's supported variable-width, fixed-height responsive banner pattern.
-      element.style.height = width >= 728 ? '90px' : '100px'
+      if (format === 'banner') {
+        // Fluid In-feed units manage their own height; banners use Google's fixed-height pattern.
+        element.style.height = width >= 728 ? '90px' : '100px'
+      }
       requested.current = true
       try {
         const adWindow = window as typeof window & {adsbygoogle?: object[]}
@@ -30,29 +37,45 @@ export function AdSenseUnit({slot, label}: {slot: string; label: string}) {
     observer.observe(element)
     requestAd()
     return () => observer.disconnect()
-  }, [])
+  }, [format])
 
   return (
     <aside
       aria-label={label}
-      className="w-full rounded-xl border border-[#d8e3df] bg-[#f8fbfa] px-3 py-4 sm:px-5"
+      className={
+        format === 'in-feed'
+          ? 'min-w-0 rounded-xl border border-[#e0e9ed] bg-white shadow-[0_6px_18px_rgba(8,35,58,0.04)]'
+          : 'w-full rounded-xl border border-[#d8e3df] bg-[#f8fbfa] px-3 py-4 sm:px-5'
+      }
     >
-      <p className="mb-3 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-[#547080]">
+      <p
+        className={`${format === 'in-feed' ? 'px-6 pt-4' : ''} mb-3 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-[#547080]`}
+      >
         {label}
       </p>
-      <div className="min-h-[100px] w-full md:min-h-[90px]">
+      <div
+        className={
+          format === 'in-feed' ? 'min-h-24 w-full' : 'min-h-[100px] w-full md:min-h-[90px]'
+        }
+      >
         <ins
           ref={unit}
           className="adsbygoogle"
-          style={{
-            display: 'block',
-            width: '100%',
-            maxWidth: '970px',
-            height: '100px',
-            margin: '0 auto',
-          }}
+          style={
+            format === 'in-feed'
+              ? {display: 'block', width: '100%'}
+              : {
+                  display: 'block',
+                  width: '100%',
+                  maxWidth: '970px',
+                  height: '100px',
+                  margin: '0 auto',
+                }
+          }
           data-ad-client="ca-pub-1487868556821029"
           data-ad-slot={slot}
+          data-ad-format={format === 'in-feed' ? 'fluid' : undefined}
+          data-ad-layout-key={format === 'in-feed' ? layoutKey : undefined}
         />
       </div>
     </aside>
