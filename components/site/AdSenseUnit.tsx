@@ -3,11 +3,17 @@
 import {useEffect, useRef} from 'react'
 
 type AdSenseUnitProps = {slot: string; label: string} & (
-  | {format?: 'banner'; layoutKey?: never}
-  | {format: 'in-feed'; layoutKey: string}
+  | {format?: 'banner'; layoutKey?: never; presentation?: never}
+  | {format: 'in-feed'; layoutKey: string; presentation?: 'card' | 'text-row'}
 )
 
-export function AdSenseUnit({slot, label, format = 'banner', layoutKey}: AdSenseUnitProps) {
+export function AdSenseUnit({
+  slot,
+  label,
+  format = 'banner',
+  layoutKey,
+  presentation = 'card',
+}: AdSenseUnitProps) {
   const unit = useRef<HTMLModElement>(null)
   const requested = useRef(false)
 
@@ -44,12 +50,18 @@ export function AdSenseUnit({slot, label, format = 'banner', layoutKey}: AdSense
       aria-label={label}
       className={
         format === 'in-feed'
-          ? 'min-w-0 rounded-xl border border-[#e0e9ed] bg-white shadow-[0_6px_18px_rgba(8,35,58,0.04)]'
+          ? presentation === 'text-row'
+            ? 'min-w-0 bg-white pt-4'
+            : 'min-w-0 rounded-xl border border-[#e0e9ed] bg-white shadow-[0_6px_18px_rgba(8,35,58,0.04)]'
           : 'w-full rounded-xl border border-[#d8e3df] bg-[#f8fbfa] px-3 py-4 sm:px-5'
       }
     >
       <p
-        className={`${format === 'in-feed' ? 'px-6 pt-4' : ''} mb-3 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-[#547080]`}
+        className={
+          presentation === 'text-row'
+            ? 'mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#547080]'
+            : `${format === 'in-feed' ? 'px-6 pt-4' : ''} mb-3 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-[#547080]`
+        }
       >
         {label}
       </p>

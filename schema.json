@@ -6650,7 +6650,7 @@
               },
               "optional": true
             },
-            "searchCloseLabel": {
+            "searchSkipLabel": {
               "type": "objectAttribute",
               "value": {
                 "type": "string"

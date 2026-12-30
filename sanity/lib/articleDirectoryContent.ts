@@ -11,7 +11,7 @@ export const articleDirectoryContent = {
     'Search our article library for answers about inheritance, wills, trusts, and planning for your family.',
   searchLabel: 'Search articles',
   searchPlaceholder: 'Try “inherited house” or “executor”…',
-  searchCloseLabel: 'Close article search',
+  searchSkipLabel: 'Skip to all articles',
   searchClearLabel: 'Clear search',
   searchResultsLabel: 'articles found',
   searchResultLabel: 'article found',

@@ -1,4 +1,5 @@
 import {AdSenseUnit} from '@/components/site/AdSenseUnit'
+import {ArticleSearch} from '@/components/site/ArticleSearch'
 import {ArticleTopicBrowser} from '@/components/site/ArticleTopicBrowser'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import {
@@ -135,6 +136,7 @@ function InsightsContent({
               {content.description}
             </p>
           </header>
+          <ArticleSearch cards={searchableCards} content={content} />
           {lead && (
             <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
               <article className="overflow-hidden rounded-xl bg-white p-4 shadow-[0_12px_36px_rgba(7,31,51,0.12)] md:p-5">

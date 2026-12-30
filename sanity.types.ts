@@ -936,7 +936,7 @@ export type InsightsLanding = {
     searchDescription?: string
     searchLabel?: string
     searchPlaceholder?: string
-    searchCloseLabel?: string
+    searchSkipLabel?: string
     searchClearLabel?: string
     searchResultsLabel?: string
     searchResultLabel?: string
@@ -3643,7 +3643,7 @@ export type InsightsLandingQueryResult = {
     searchDescription?: string
     searchLabel?: string
     searchPlaceholder?: string
-    searchCloseLabel?: string
+    searchSkipLabel?: string
     searchClearLabel?: string
     searchResultsLabel?: string
     searchResultLabel?: string

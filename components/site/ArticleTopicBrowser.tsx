@@ -6,7 +6,6 @@ import {stegaClean} from 'next-sanity'
 import Image from 'next/image'
 import Link from 'next/link'
 import {useState} from 'react'
-import {ArticleSearch} from './ArticleSearch'
 
 export function ArticleTopicBrowser({
   cards,
@@ -21,10 +20,30 @@ export function ArticleTopicBrowser({
   return (
     <section id="articles" className="scroll-mt-28">
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <h2 className="text-3xl font-bold tracking-tight text-[#082d4c] md:text-4xl">
+        <h2
+          id="all-articles-title"
+          tabIndex={-1}
+          className="scroll-mt-28 text-3xl font-bold tracking-tight text-[#082d4c] focus:outline-none md:text-4xl"
+        >
           {content.allTitle}
         </h2>
-        <ArticleSearch cards={cards} content={content} />
+        <a
+          href="#article-search"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#082d4c] px-5 text-sm font-bold text-white transition hover:bg-[#164765] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007668]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-5 w-5"
+          >
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+          {content.searchLabel}
+        </a>
       </div>
       <div
         className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#d8e3df] pb-6"
