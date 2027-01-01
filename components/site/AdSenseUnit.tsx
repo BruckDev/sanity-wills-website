@@ -3,7 +3,7 @@
 import {useEffect, useRef} from 'react'
 
 type AdSenseUnitProps = {slot: string; label: string} & (
-  | {format?: 'banner' | 'rectangle'; layoutKey?: never; presentation?: never}
+  | {format?: 'banner' | 'rectangle' | 'square'; layoutKey?: never; presentation?: 'tool-card'}
   | {format: 'in-feed'; layoutKey: string; presentation?: 'card' | 'text-row'}
 )
 
@@ -27,7 +27,14 @@ export function AdSenseUnit({
       if (width <= 0) return
       if (format !== 'in-feed') {
         // Fluid In-feed units manage their own height; banners use Google's fixed-height pattern.
-        element.style.height = format === 'rectangle' ? '280px' : width >= 728 ? '90px' : '100px'
+        element.style.height =
+          format === 'square'
+            ? `${Math.min(width, 250)}px`
+            : format === 'rectangle'
+              ? '280px'
+              : width >= 728
+                ? '90px'
+                : '100px'
       }
       requested.current = true
       try {
@@ -53,7 +60,9 @@ export function AdSenseUnit({
           ? presentation === 'text-row'
             ? 'min-w-0 bg-white pt-4'
             : 'min-w-0 rounded-xl border border-[#e0e9ed] bg-white shadow-[0_6px_18px_rgba(8,35,58,0.04)]'
-          : 'w-full rounded-xl border border-[#d8e3df] bg-[#f8fbfa] px-3 py-4 sm:px-5'
+          : presentation === 'tool-card'
+            ? 'min-w-0 rounded-2xl border border-[color:var(--border)] bg-white px-7 py-4 shadow-[0_14px_35px_rgba(8,35,58,0.05)]'
+            : 'w-full rounded-xl border border-[#d8e3df] bg-[#f8fbfa] px-3 py-4 sm:px-5'
       }
     >
       <p
@@ -69,9 +78,11 @@ export function AdSenseUnit({
         className={
           format === 'in-feed'
             ? 'min-h-24 w-full'
-            : format === 'rectangle'
-              ? 'min-h-[280px] w-full'
-              : 'min-h-[100px] w-full md:min-h-[90px]'
+            : format === 'square'
+              ? 'min-h-[250px] w-full'
+              : format === 'rectangle'
+                ? 'min-h-[280px] w-full'
+                : 'min-h-[100px] w-full md:min-h-[90px]'
         }
       >
         <ins
@@ -83,8 +94,10 @@ export function AdSenseUnit({
               : {
                   display: 'block',
                   width: '100%',
-                  maxWidth: format === 'rectangle' ? '336px' : '970px',
-                  height: format === 'rectangle' ? '280px' : '100px',
+                  maxWidth:
+                    format === 'square' ? '250px' : format === 'rectangle' ? '336px' : '970px',
+                  height:
+                    format === 'square' ? '250px' : format === 'rectangle' ? '280px' : '100px',
                   margin: '0 auto',
                 }
           }
