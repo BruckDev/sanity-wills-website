@@ -3,7 +3,7 @@
 import {useEffect, useRef} from 'react'
 
 type AdSenseUnitProps = {slot: string; label: string} & (
-  | {format?: 'banner'; layoutKey?: never; presentation?: never}
+  | {format?: 'banner' | 'rectangle'; layoutKey?: never; presentation?: never}
   | {format: 'in-feed'; layoutKey: string; presentation?: 'card' | 'text-row'}
 )
 
@@ -25,9 +25,9 @@ export function AdSenseUnit({
       if (!element || requested.current || element.dataset.adsbygoogleStatus) return
       const width = element.getBoundingClientRect().width
       if (width <= 0) return
-      if (format === 'banner') {
+      if (format !== 'in-feed') {
         // Fluid In-feed units manage their own height; banners use Google's fixed-height pattern.
-        element.style.height = width >= 728 ? '90px' : '100px'
+        element.style.height = format === 'rectangle' ? '280px' : width >= 728 ? '90px' : '100px'
       }
       requested.current = true
       try {
@@ -67,7 +67,11 @@ export function AdSenseUnit({
       </p>
       <div
         className={
-          format === 'in-feed' ? 'min-h-24 w-full' : 'min-h-[100px] w-full md:min-h-[90px]'
+          format === 'in-feed'
+            ? 'min-h-24 w-full'
+            : format === 'rectangle'
+              ? 'min-h-[280px] w-full'
+              : 'min-h-[100px] w-full md:min-h-[90px]'
         }
       >
         <ins
@@ -79,8 +83,8 @@ export function AdSenseUnit({
               : {
                   display: 'block',
                   width: '100%',
-                  maxWidth: '970px',
-                  height: '100px',
+                  maxWidth: format === 'rectangle' ? '336px' : '970px',
+                  height: format === 'rectangle' ? '280px' : '100px',
                   margin: '0 auto',
                 }
           }

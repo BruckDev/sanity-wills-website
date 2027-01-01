@@ -1,4 +1,5 @@
 import {CustomPortableText} from '@/components/CustomPortableText'
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import {getDynamicFetchOptions, sanityFetch, sanityFetchMetadata} from '@/sanity/lib/live'
 import {fallbackInsights} from '@/sanity/lib/siteFallbacks'
@@ -49,6 +50,9 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
 
   return (
     <div className="space-y-16 md:space-y-20">
+      <div className="mx-auto w-full max-w-sm">
+        <AdSenseUnit slot="6813977168" label="Advertisement" format="rectangle" />
+      </div>
       <article className="mx-auto max-w-4xl space-y-8 border border-[color:var(--border)] bg-white p-6 md:p-10">
         {(insight.authorName || insight.publishedAt) && (
           <p className="text-sm leading-6 text-[color:var(--muted)]">
@@ -104,6 +108,7 @@ export default async function InsightDetailPage({params}: PageProps<'/insights/[
           />
         </div>
       </article>
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
 
       {(insight.relatedServices || []).length || (insight.relatedIndustries || []).length ? (
         <section className="grid gap-8 lg:grid-cols-2">
