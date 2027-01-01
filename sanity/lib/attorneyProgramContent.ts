@@ -59,6 +59,13 @@ export const attorneyProgramContent = {
   callEmail: 'mailto:partnerships@wills.com?subject=Founding%20Attorney%20Program%20call',
   termsLine: 'Month-to-month. No promised number of leads. No percentage of legal fees.',
   plansTitle: 'A clear offer. A predictable monthly cost.',
+  profileOverview: {
+    title: 'A founding profile for your firm.',
+    intro:
+      'Introduce your firm through a clearly labeled profile, local visibility, and helpful educational content. Apply so we can confirm your credentials, coverage, and deliverables.',
+    subscriptionTerms:
+      'Subscriptions are month-to-month. Coverage, deliverables, subscription terms, and publication timing are confirmed before billing. Cancel through the billing provider or contact us before the next renewal to stop future charges; placement ends at the end of the paid period. No lead volume, clients, outcomes, or exclusive territory are guaranteed.',
+  },
   plansIntro:
     'The $29.99 founding profile rate is reserved for the first 100 accepted firms and stays locked while your subscription remains continuously active. One subscription covers one firm profile; coverage is agreed before billing.',
   monthlyLabel: '/ month',

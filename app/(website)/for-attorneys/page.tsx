@@ -19,7 +19,7 @@ import {StateCoverageMap} from './StateCoverageMap'
 export const metadata: Metadata = {
   title: 'For Attorneys / Advertise — Founding Attorney Program',
   description:
-    'Join the Wills.com Founding Attorney Program. $29.99/month for the first 100 firms. Fixed-fee, labeled advertising.',
+    'Join the Wills.com Founding Attorney Program with clearly labeled attorney profiles, local visibility, and educational content.',
   alternates: {canonical: 'https://wills.com/for-attorneys'},
 }
 
@@ -54,7 +54,6 @@ function httpsLink(value: string) {
 
 function ProgramPage({page}: {page: AttorneyProgramContent}) {
   const callUrl = httpsLink(page.callUrl)
-  const checkoutUrl = httpsLink(page.plans[0]?.checkoutUrl || '')
   return (
     <div className="space-y-14 pb-10 md:space-y-20">
       <section className="rounded-[2rem] bg-[#071f33] px-6 py-12 text-white md:px-12 md:py-16">
@@ -74,7 +73,6 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
                 label={page.sampleProfileLabel}
                 style="secondary"
               />
-              {checkoutUrl && <ButtonLink href={checkoutUrl} label={page.stripePayLabel} />}
               <ButtonLink
                 href={callUrl || stegaClean(page.callEmail)}
                 label={callUrl ? page.callLabel : page.callFallbackLabel}
@@ -84,13 +82,7 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
           </div>
           <div className="rounded-2xl border border-white/20 bg-white/[0.06] p-7 md:p-9">
             <p className="text-sm font-semibold text-[color:var(--accent)]">{page.badge}</p>
-            <p className="mt-6 font-serif text-7xl tracking-[-0.05em]">
-              {page.plans[0]?.price}
-              <span className="ml-2 font-sans text-base tracking-normal text-white/75">
-                {page.monthlyLabel}
-              </span>
-            </p>
-            <p className="mt-3 text-lg">{page.plans[0]?.name}</p>
+            <p className="mt-6 font-serif text-3xl">{page.plans[0]?.name}</p>
             <p className="mt-6 border-t border-white/20 pt-5 text-sm leading-6 text-white/75">
               {page.termsLine}
             </p>
@@ -99,13 +91,14 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
       </section>
 
       <section id="plans" className="scroll-mt-28">
-        <h2 className="font-serif text-4xl tracking-[-0.035em] md:text-5xl">{page.plansTitle}</h2>
+        <h2 className="font-serif text-4xl tracking-[-0.035em] md:text-5xl">
+          {page.profileOverview.title}
+        </h2>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted)]">
-          {page.plansIntro}
+          {page.profileOverview.intro}
         </p>
         <div className="mt-8 grid gap-6">
           {page.plans.slice(0, 1).map((plan, index) => {
-            const checkout = httpsLink(plan.checkoutUrl)
             return (
               <article
                 key={index}
@@ -113,12 +106,6 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
               >
                 <div>
                   <h3 className="font-serif text-3xl">{plan.name}</h3>
-                  <p className="mt-5 font-serif text-6xl tracking-[-0.04em]">
-                    {plan.price}
-                    <span className="ml-2 font-sans text-sm tracking-normal text-[color:var(--muted)]">
-                      {page.monthlyLabel}
-                    </span>
-                  </p>
                   <p className="mt-4 leading-7 text-[color:var(--muted)]">{plan.description}</p>
                   <ul className="mt-6 space-y-3">
                     {plan.features.map((feature, i) => (
@@ -140,14 +127,6 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
                   sizes="(min-width: 1376px) 706px, (min-width: 1024px) calc(60vw - 120px), calc(100vw - 4.5rem)"
                   className="h-auto w-full rounded-xl lg:order-first"
                 />
-                <div className="lg:col-span-2" data-program-cta={`plan-${index}`}>
-                  <ButtonLink
-                    href={checkout || '#apply'}
-                    label={checkout ? page.payLabel : page.payFallbackLabel}
-                    style={index ? 'secondary' : 'primary'}
-                    className="w-full"
-                  />
-                </div>
               </article>
             )
           })}
@@ -216,7 +195,9 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
           {page.policies.map((policy, i) => (
             <details key={i} className="py-6" open={i === 0}>
               <summary className="cursor-pointer text-lg font-semibold">{policy.title}</summary>
-              <p className="mt-4 max-w-4xl leading-8 text-[color:var(--muted)]">{policy.copy}</p>
+              <p className="mt-4 max-w-4xl leading-8 text-[color:var(--muted)]">
+                {i === 3 ? page.profileOverview.subscriptionTerms : policy.copy}
+              </p>
             </details>
           ))}
         </div>

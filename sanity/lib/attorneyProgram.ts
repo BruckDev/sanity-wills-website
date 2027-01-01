@@ -17,6 +17,7 @@ export async function getAttorneyProgram(
   return {
     ...attorneyProgramContent,
     ...overrides,
+    profileOverview: {...attorneyProgramContent.profileOverview, ...data?.profileOverview},
     sampleAdditionalArticles: attorneyProgramContent.sampleAdditionalArticles.map(
       (article, index) => ({
         ...article,

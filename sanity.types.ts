@@ -1141,6 +1141,11 @@ export type AttorneyProgram = {
   callEmail?: string
   termsLine?: string
   plansTitle?: string
+  profileOverview?: {
+    title?: string
+    intro?: string
+    subscriptionTerms?: string
+  }
   plansIntro?: string
   monthlyLabel?: string
   payLabel?: string
@@ -2092,6 +2097,11 @@ export type ProgramQueryResult = {
   callEmail?: string
   termsLine?: string
   plansTitle?: string
+  profileOverview?: {
+    title?: string
+    intro?: string
+    subscriptionTerms?: string
+  }
   plansIntro?: string
   monthlyLabel?: string
   payLabel?: string
