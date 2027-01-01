@@ -1,3 +1,4 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {AttorneyContactForm} from '@/components/site/AttorneyContactForm'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import foundingProfilePreview from '@/public/images/estate-planning/founding-profile-preview.webp'
@@ -13,7 +14,6 @@ import {draftMode} from 'next/headers'
 import Image from 'next/image'
 import Link from 'next/link'
 import {Suspense} from 'react'
-
 import {StateCoverageMap} from './StateCoverageMap'
 
 export const metadata: Metadata = {
@@ -222,11 +222,14 @@ function ProgramPage({page}: {page: AttorneyProgramContent}) {
         </div>
       </section>
 
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
       <section id="apply" className="scroll-mt-28 rounded-[2rem] bg-[#071f33] p-6 md:p-10">
         <h2 className="font-serif text-4xl tracking-[-0.035em] text-white">
           {page.applicationTitle}
         </h2>
-        <p className="mt-4 max-w-3xl leading-8 text-white/80">{page.applicationCopy.replace('preferred plan ($29.99 or $99), ', '')}</p>
+        <p className="mt-4 max-w-3xl leading-8 text-white/80">
+          {page.applicationCopy.replace('preferred plan ($29.99 or $99), ', '')}
+        </p>
         <div className="mt-7">
           <AttorneyContactForm copy={page.form} />
         </div>

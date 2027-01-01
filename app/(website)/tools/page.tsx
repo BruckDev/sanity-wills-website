@@ -1,3 +1,4 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import {planningTools} from '@/sanity/lib/estatePlanningContent'
 import type {Metadata} from 'next'
@@ -180,6 +181,7 @@ export default function ToolsPage() {
         </ol>
       </section>
 
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
       <section className="rounded-[2rem] border border-[#071f33] bg-[#071f33] p-6 text-white md:p-10 lg:p-12">
         <div className="max-w-3xl">
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--accent)]">

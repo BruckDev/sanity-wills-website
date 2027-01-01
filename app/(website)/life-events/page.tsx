@@ -1,8 +1,8 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {lifeEventImages, lifeEvents} from '@/sanity/lib/estatePlanningContent'
 import type {Metadata} from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-
 import {LifeMilestones} from './LifeMilestones'
 
 export const metadata: Metadata = {
@@ -76,6 +76,7 @@ export default function LifeEventsPage() {
         </div>
       </section>
 
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
       <section>
         <div className="max-w-3xl">
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--accent)]">

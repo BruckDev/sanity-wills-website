@@ -1,8 +1,8 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import type {Metadata} from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-
 import {ChecklistGraphic} from './ChecklistGraphic'
 
 const checklist = [
@@ -220,6 +220,7 @@ export default function EstatePlanningPage() {
         </div>
       </section>
 
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
       <section className="rounded-2xl border border-[#d7d8ca] bg-[#f8f7f0] p-7 md:p-10">
         <div className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--accent)]">
           Questions to ask a professional

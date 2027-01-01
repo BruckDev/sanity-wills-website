@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function WillsPage() {
   return (
     <PlanningGuide
+      insertTextAd
       eyebrow="Wills 101"
       title="A will gives your family a map when they need one most."
       intro="A will is a legal document that can state who receives property that passes through your estate, name an executor to administer it, and nominate a guardian for minor children. Its effect and requirements depend on state law."

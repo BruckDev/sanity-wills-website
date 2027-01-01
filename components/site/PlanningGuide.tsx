@@ -1,7 +1,8 @@
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {ButtonLink} from '@/components/site/ButtonLink'
 import Image from 'next/image'
 import Link from 'next/link'
-import type {ReactElement} from 'react'
+import {Fragment, type ReactElement} from 'react'
 
 type GuideSection = {title: string; text: string}
 type GuideHeroImage = {src: string; alt: string}
@@ -13,6 +14,7 @@ export function PlanningGuide({
   sections,
   callout,
   heroImage,
+  insertTextAd = false,
 }: {
   eyebrow: string
   title: string
@@ -20,6 +22,7 @@ export function PlanningGuide({
   sections: GuideSection[] | ReactElement
   callout: {title: string; text: string}
   heroImage?: GuideHeroImage
+  insertTextAd?: boolean
 }) {
   return (
     <div className="space-y-16 md:space-y-20">
@@ -63,18 +66,28 @@ export function PlanningGuide({
       {Array.isArray(sections) ? (
         <section className="grid gap-5 md:grid-cols-2">
           {sections.map((section, index) => (
-            <article
-              key={section.title}
-              className="rounded-2xl border border-[color:var(--border)] bg-white p-7 shadow-[0_12px_32px_rgba(29,46,41,0.05)]"
-            >
-              <div className="text-xs font-bold tracking-[0.18em] text-[color:var(--accent)]">
-                {String(index + 1).padStart(2, '0')}
-              </div>
-              <h2 className="mt-4 font-serif text-3xl tracking-[-0.03em] text-[color:var(--fg)]">
-                {section.title}
-              </h2>
-              <p className="mt-4 leading-7 text-[color:var(--muted)]">{section.text}</p>
-            </article>
+            <Fragment key={section.title}>
+              {insertTextAd && index === 2 && (
+                <AdSenseUnit
+                  slot="4854240264"
+                  label="Advertisement"
+                  format="in-feed"
+                  layoutKey="-hy-1e+w+z+4w"
+                />
+              )}
+              <article
+                key={section.title}
+                className="rounded-2xl border border-[color:var(--border)] bg-white p-7 shadow-[0_12px_32px_rgba(29,46,41,0.05)]"
+              >
+                <div className="text-xs font-bold tracking-[0.18em] text-[color:var(--accent)]">
+                  {String(index + 1).padStart(2, '0')}
+                </div>
+                <h2 className="mt-4 font-serif text-3xl tracking-[-0.03em] text-[color:var(--fg)]">
+                  {section.title}
+                </h2>
+                <p className="mt-4 leading-7 text-[color:var(--muted)]">{section.text}</p>
+              </article>
+            </Fragment>
           ))}
         </section>
       ) : (
@@ -84,6 +97,7 @@ export function PlanningGuide({
         <h2 className="font-serif text-3xl text-[color:var(--fg)]">{callout.title}</h2>
         <p className="mt-4 max-w-4xl leading-7 text-[color:var(--muted)]">{callout.text}</p>
       </aside>
+      <AdSenseUnit slot="6813977168" label="Advertisement" />
       <section className="grid gap-8 border-t border-[color:var(--border)] pt-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--accent)]">

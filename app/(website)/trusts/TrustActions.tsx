@@ -1,5 +1,6 @@
 'use client'
 
+import {AdSenseUnit} from '@/components/site/AdSenseUnit'
 import {useState} from 'react'
 
 const scenes = [
@@ -95,11 +96,19 @@ export function TrustActions({sections}: {sections: {title: string; text: string
 
   return (
     <section className="grid items-start gap-5 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.6fr)]">
-      <div className="hidden rounded-3xl border border-[#cddfd6] bg-[#f0f7f3] px-5 pb-5 text-center lg:sticky lg:top-28 lg:block">
-        <TrustScene index={active} />
-        <p aria-live="polite" className="font-serif text-2xl text-[color:var(--fg)]">
-          {sections[active].title}
-        </p>
+      <div className="min-w-0 space-y-5">
+        <div className="rounded-3xl border border-[#cddfd6] bg-[#f0f7f3] px-5 pb-5 text-center">
+          <TrustScene index={active} />
+          <p aria-live="polite" className="font-serif text-2xl text-[color:var(--fg)]">
+            {sections[active].title}
+          </p>
+        </div>
+        <AdSenseUnit
+          slot="4748775977"
+          label="Advertisement"
+          format="in-feed"
+          layoutKey="-3y+cu+2t-lh+or"
+        />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {sections.map(({title, text}, index) => (
@@ -143,11 +152,6 @@ export function TrustActions({sections}: {sections: {title: string; text: string
               </button>
             </h2>
             <p className="mt-3 leading-7 text-[color:var(--muted)]">{text}</p>
-            {active === index && (
-              <div className="mt-3 lg:hidden">
-                <TrustScene index={index} />
-              </div>
-            )}
           </article>
         ))}
       </div>
